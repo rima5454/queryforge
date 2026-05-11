@@ -1,41 +1,67 @@
 document.addEventListener('DOMContentLoaded', () => {
-    console.log('🔥 QueryForge Dashboard loaded');
-    animateStats();
-    simulateFeed();
+    console.log('🔥 QueryForge Console loaded');
+    typeCommand();
+    startLogUpdates();
 });
 
-function animateStats() {
-    document.querySelectorAll('.stat-val').forEach(el => {
-        const text = el.textContent;
-        const hasB = text.includes('B');
-        const hasM = text.includes('M');
-        const hasX = text.includes('x');
-        let target = parseFloat(text.replace(/[^0-9.]/g, ''));
-        let current = 0;
-        const duration = 1000;
-        const step = target / (duration / 16);
-        const animate = () => {
-            current += step;
-            if (current >= target) { el.textContent = text; return; }
-            if (hasB) el.textContent = (current).toFixed(2) + 'B';
-            else if (hasM) el.textContent = (current).toFixed(1) + 'M';
-            else if (hasX) el.textContent = current.toFixed(1) + 'x';
-            else el.textContent = Math.round(current);
-            requestAnimationFrame(animate);
-        };
-        animate();
-    });
+const commands = [
+    'queryforge optimize "SELECT * FROM orders WHERE user_id IN (SELECT id FROM users)"',
+    'queryforge compare slow-queries.sql --backends all',
+    'queryforge analyze access.log --top 20 --format table',
+    'queryforge optimize --backend mimo "SELECT COUNT(*) FROM products p LEFT JOIN categories c"',
+];
+
+let cmdIndex = 0;
+let charIndex = 0;
+
+function typeCommand() {
+    const el = document.getElementById('typing');
+    if (!el) return;
+
+    const cmd = commands[cmdIndex];
+    if (charIndex < cmd.length) {
+        el.textContent += cmd[charIndex];
+        charIndex++;
+        setTimeout(typeCommand, 50 + Math.random() * 80);
+    } else {
+        setTimeout(() => {
+            el.textContent = '';
+            charIndex = 0;
+            cmdIndex = (cmdIndex + 1) % commands.length;
+            typeCommand();
+        }, 3000);
+    }
 }
 
-function simulateFeed() {
-    const items = document.querySelectorAll('.feed-item');
+function startLogUpdates() {
+    const logArea = document.querySelector('.log-area');
+    if (!logArea) return;
+
+    const messages = [
+        { status: 'OK', text: 'optimized complex JOIN — MiMo 4.8x' },
+        { status: 'OK', text: 'optimized WHERE clause — Claude 3.2x' },
+        { status: 'OK', text: 'batch completed — 312 queries' },
+        { status: 'WARN', text: 'rate limit approaching — Gemini' },
+        { status: 'OK', text: 'index suggestion applied — orders(user_id)' },
+        { status: 'OK', text: 'optimized GROUP BY — GPT 5.7x' },
+        { status: 'OK', text: 'schema advice generated — 3 tables' },
+    ];
+
     setInterval(() => {
-        items.forEach(item => {
-            const timeEl = item.querySelector('.feed-t');
-            if (timeEl) {
-                const current = parseInt(timeEl.textContent) || 0;
-                timeEl.textContent = (current + 1) + 's';
-            }
-        });
-    }, 1000);
+        const msg = messages[Math.floor(Math.random() * messages.length)];
+        const now = new Date();
+        const time = now.toTimeString().slice(0, 8);
+        const statusClass = msg.status === 'OK' ? 'log-ok' : 'log-warn';
+
+        const line = document.createElement('div');
+        line.className = 'log-line';
+        line.innerHTML = `<span class="log-t">${time}</span> <span class="${statusClass}">${msg.status}</span> ${msg.text}`;
+
+        logArea.insertBefore(line, logArea.firstChild);
+
+        // Keep only last 15 entries
+        while (logArea.children.length > 15) {
+            logArea.removeChild(logArea.lastChild);
+        }
+    }, 4000);
 }

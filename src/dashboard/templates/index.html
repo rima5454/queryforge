@@ -3,192 +3,159 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>QueryForge — SQL Optimizer Dashboard</title>
+    <title>QueryForge — Console</title>
     <link rel="stylesheet" href="/static/css/style.css">
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
-    <!-- Top Bar -->
-    <header class="topbar">
-        <div class="topbar-left">
-            <span class="logo">🔥</span>
-            <span class="logo-text">QueryForge</span>
-            <span class="logo-sub">SQL Optimizer</span>
+    <div class="scanlines"></div>
+    <div class="console">
+        <!-- Top Bar -->
+        <div class="titlebar">
+            <div class="titlebar-dots">
+                <span class="dot red"></span>
+                <span class="dot yellow"></span>
+                <span class="dot green"></span>
+            </div>
+            <span class="titlebar-text">queryforge — bash — 80x24</span>
+            <span class="titlebar-right">4 backends connected</span>
         </div>
-        <nav class="topbar-nav">
-            <a href="#" class="nav active">Dashboard</a>
-            <a href="#" class="nav">Optimizer</a>
-            <a href="#" class="nav">Logs</a>
-            <a href="#" class="nav">Backends</a>
-            <a href="#" class="nav">Teams</a>
-        </nav>
-        <div class="topbar-right">
-            <span class="backends-online">4 backends online</span>
-            <div class="avatar">R5</div>
-        </div>
-    </header>
 
-    <div class="layout">
-        <!-- Left: Main Content -->
-        <div class="content">
-            <!-- Stats Row -->
-            <div class="stats">
-                <div class="stat">
-                    <span class="stat-val">2.05B</span>
-                    <span class="stat-lbl">Monthly Tokens</span>
-                </div>
-                <div class="stat">
-                    <span class="stat-val">2.4M</span>
-                    <span class="stat-lbl">Queries Optimized</span>
-                </div>
-                <div class="stat">
-                    <span class="stat-val">4.7x</span>
-                    <span class="stat-lbl">Avg Speedup</span>
-                </div>
-                <div class="stat">
-                    <span class="stat-val">14</span>
-                    <span class="stat-lbl">Teams</span>
-                </div>
+        <!-- Tab Bar -->
+        <div class="tabs">
+            <div class="tab active">Optimizer</div>
+            <div class="tab">Logs</div>
+            <div class="tab">Backends</div>
+            <div class="tab">Teams</div>
+            <div class="tab">Config</div>
+        </div>
+
+        <!-- Main Terminal Area -->
+        <div class="terminal">
+            <!-- Status Line -->
+            <div class="statusline">
+                <span class="sl-item">TOKENS: <span class="val">2.05B</span></span>
+                <span class="sl-item">QUERIES: <span class="val">2.4M</span></span>
+                <span class="sl-item">SPEEDUP: <span class="val">4.7x</span></span>
+                <span class="sl-item">TEAMS: <span class="val">14</span></span>
+                <span class="sl-item">ENGINEERS: <span class="val">86</span></span>
             </div>
 
-            <!-- Query Optimizer Box -->
-            <div class="optimizer-box">
-                <div class="opt-header">
-                    <h2>Query Optimizer</h2>
-                    <div class="backend-select">
-                        <button class="bbtn active">Auto</button>
-                        <button class="bbtn">MiMo</button>
-                        <button class="bbtn">Claude</button>
-                        <button class="bbtn">GPT</button>
-                        <button class="bbtn">Gemini</button>
+            <div class="main-area">
+                <!-- Left: Query Optimizer -->
+                <div class="left-pane">
+                    <div class="section-title">[ QUERY OPTIMIZER ]</div>
+
+                    <!-- Backend Selector -->
+                    <div class="backend-row">
+                        <span class="prompt">backend&gt;</span>
+                        <button class="bbtn active">auto</button>
+                        <button class="bbtn">mimo</button>
+                        <button class="bbtn">claude</button>
+                        <button class="bbtn">gpt</button>
+                        <button class="bbtn">gemini</button>
                     </div>
-                </div>
-                <div class="opt-panels">
-                    <div class="opt-input">
-                        <div class="opt-label">Input Query</div>
-                        <div class="code-block">
-                            <code>SELECT * FROM orders o
+
+                    <!-- Input Query -->
+                    <div class="query-box">
+                        <div class="q-header">INPUT  <span class="slow">SLOW</span>  4.2s  2.4M rows scanned</div>
+                        <pre class="q-code"><code>SELECT * FROM orders o
 JOIN users u ON o.user_id = u.id
 WHERE u.country = 'US'
-AND o.created_at > '2026-01-01'
-ORDER BY o.total DESC</code>
-                        </div>
+  AND o.created_at > '2026-01-01'
+ORDER BY o.total DESC</code></pre>
                     </div>
-                    <div class="opt-arrow">→</div>
-                    <div class="opt-output">
-                        <div class="opt-label">Optimized <span class="speedup">5.25x faster</span></div>
-                        <div class="code-block optimized">
-                            <code>SELECT o.id, o.total, o.status, u.name
+
+                    <div class="arrow-down">
+                        <span class="arrow-label">MiMo optimizing...</span>
+                        ▼
+                    </div>
+
+                    <!-- Output Query -->
+                    <div class="query-box">
+                        <div class="q-header">OUTPUT  <span class="fast">FAST</span>  0.8s  340K rows  <span class="speedup">5.25x FASTER</span></div>
+                        <pre class="q-code optimized"><code>SELECT o.id, o.total, o.status, u.name
 FROM orders o
 INNER JOIN users u ON o.user_id = u.id
 WHERE u.country = 'US'
   AND o.created_at > '2026-01-01'
 ORDER BY o.total DESC
-LIMIT 1000</code>
-                        </div>
+LIMIT 1000</code></pre>
+                    </div>
+
+                    <!-- Changes -->
+                    <div class="changes">
+                        <div class="ch-title">CHANGES:</div>
+                        <div class="ch-line"><span class="ch-icon">+</span> Converted subquery to INNER JOIN</div>
+                        <div class="ch-line"><span class="ch-icon">+</span> Replaced SELECT * with specific columns</div>
+                        <div class="ch-line"><span class="ch-icon">+</span> Added LIMIT 1000</div>
+                        <div class="ch-line"><span class="ch-icon">*</span> CREATE INDEX idx_users_country ON users(country)</div>
+                        <div class="ch-line"><span class="ch-icon">*</span> CREATE INDEX idx_orders_created ON orders(created_at)</div>
+                    </div>
+
+                    <!-- Token Usage -->
+                    <div class="token-line">
+                        Tokens: <span class="tk-val">2,847</span> | Backend: <span class="tk-val">MiMo</span> | Latency: <span class="tk-val">120ms</span> | Confidence: <span class="tk-val">92%</span>
                     </div>
                 </div>
-                <div class="opt-changes">
-                    <div class="change">✓ Removed SELECT * — select only needed columns</div>
-                    <div class="change">✓ Added LIMIT to prevent unbounded result set</div>
-                    <div class="change">✓ Suggested: CREATE INDEX idx_users_country ON users(country)</div>
-                    <div class="change">✓ Suggested: CREATE INDEX idx_orders_created ON orders(created_at)</div>
+
+                <!-- Right: Activity -->
+                <div class="right-pane">
+                    <!-- Backend Stats -->
+                    <div class="section-title">[ BACKENDS ]</div>
+                    <div class="be-table">
+                        <div class="be-header">
+                            <span>BACKEND</span><span>TOKENS</span><span>QUERIES</span><span>AVG</span>
+                        </div>
+                        <div class="be-row">
+                            <span class="be-name mimo">MiMo</span>
+                            <span>680M</span><span>820K</span><span>120ms</span>
+                        </div>
+                        <div class="be-row">
+                            <span class="be-name claude">Clau</span>
+                            <span>520M</span><span>640K</span><span>180ms</span>
+                        </div>
+                        <div class="be-row">
+                            <span class="be-name gpt">GPT</span>
+                            <span>480M</span><span>580K</span><span>210ms</span>
+                        </div>
+                        <div class="be-row">
+                            <span class="be-name gemini">Gemi</span>
+                            <span>370M</span><span>360K</span><span>150ms</span>
+                        </div>
+                    </div>
+
+                    <!-- Live Log -->
+                    <div class="section-title">[ LIVE LOG ]</div>
+                    <div class="log-area">
+                        <div class="log-line"><span class="log-t">22:41:03</span> <span class="log-ok">OK</span> optimized orders JOIN users — MiMo 5.25x</div>
+                        <div class="log-line"><span class="log-t">22:41:01</span> <span class="log-ok">OK</span> optimized products WHERE — Claude 3.8x</div>
+                        <div class="log-line"><span class="log-t">22:40:58</span> <span class="log-ok">OK</span> batch job completed — 847 queries processed</div>
+                        <div class="log-line"><span class="log-t">22:40:52</span> <span class="log-warn">WARN</span> high latency detected — GPT 210ms</div>
+                        <div class="log-line"><span class="log-t">22:40:48</span> <span class="log-ok">OK</span> index applied — users(country)</div>
+                        <div class="log-line"><span class="log-t">22:40:41</span> <span class="log-ok">OK</span> optimized COUNT(*) — GPT 6.1x</div>
+                        <div class="log-line"><span class="log-t">22:40:35</span> <span class="log-ok">OK</span> optimized subquery — Gemini 4.4x</div>
+                        <div class="log-line"><span class="log-t">22:40:29</span> <span class="log-ok">OK</span> new team registered — Search (8 eng)</div>
+                    </div>
+
+                    <!-- Teams -->
+                    <div class="section-title">[ TEAMS ]</div>
+                    <div class="team-list">
+                        <div class="team-row"><span class="team-dot" style="background:#F97316"></span> Backend Core <span class="team-q">340K</span></div>
+                        <div class="team-row"><span class="team-dot" style="background:#FB923C"></span> Data Platform <span class="team-q">280K</span></div>
+                        <div class="team-row"><span class="team-dot" style="background:#FDBA74"></span> Payments <span class="team-q">210K</span></div>
+                        <div class="team-row"><span class="team-dot" style="background:#FED7AA"></span> Analytics <span class="team-q">190K</span></div>
+                        <div class="team-row"><span class="team-dot" style="background:#F97316"></span> Search <span class="team-q">180K</span></div>
+                        <div class="team-row"><span class="team-dot" style="background:#FB923C"></span> Inventory <span class="team-q">160K</span></div>
+                    </div>
                 </div>
             </div>
 
-            <!-- Backend Comparison -->
-            <div class="backend-grid">
-                <div class="panel">
-                    <h3>Backend Performance</h3>
-                    <div class="be-list">
-                        <div class="be-row">
-                            <span class="be-name">MiMo</span>
-                            <div class="be-bar"><div class="be-fill" style="width:100%;background:#F97316;">680M</div></div>
-                            <span class="be-stat">820K queries</span>
-                        </div>
-                        <div class="be-row">
-                            <span class="be-name">Claude</span>
-                            <div class="be-bar"><div class="be-fill" style="width:76%;background:#FB923C;">520M</div></div>
-                            <span class="be-stat">640K queries</span>
-                        </div>
-                        <div class="be-row">
-                            <span class="be-name">GPT</span>
-                            <div class="be-bar"><div class="be-fill" style="width:71%;background:#FDBA74;">480M</div></div>
-                            <span class="be-stat">580K queries</span>
-                        </div>
-                        <div class="be-row">
-                            <span class="be-name">Gemini</span>
-                            <div class="be-bar"><div class="be-fill" style="width:54%;background:#FED7AA;">370M</div></div>
-                            <span class="be-stat">360K queries</span>
-                        </div>
-                    </div>
-                </div>
-                <div class="panel">
-                    <h3>Recent Optimizations</h3>
-                    <div class="recent-list">
-                        <div class="recent-item">
-                            <span class="recent-be mimo">MiMo</span>
-                            <span class="recent-q">orders JOIN users...</span>
-                            <span class="recent-speed">5.25x</span>
-                            <span class="recent-time">2s ago</span>
-                        </div>
-                        <div class="recent-item">
-                            <span class="recent-be claude">Claude</span>
-                            <span class="recent-q">products WHERE...</span>
-                            <span class="recent-speed">3.8x</span>
-                            <span class="recent-time">5s ago</span>
-                        </div>
-                        <div class="recent-item">
-                            <span class="recent-be gpt">GPT</span>
-                            <span class="recent-q">SELECT COUNT(*)...</span>
-                            <span class="recent-speed">6.1x</span>
-                            <span class="recent-time">8s ago</span>
-                        </div>
-                        <div class="recent-item">
-                            <span class="recent-be gemini">Gemini</span>
-                            <span class="recent-q">subquery in WHERE...</span>
-                            <span class="recent-speed">4.4x</span>
-                            <span class="recent-time">12s ago</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Teams -->
-            <div class="panel teams-panel">
-                <h3>Engineering Teams <span class="tag">14 Active</span></h3>
-                <div class="teams-grid">
-                    <div class="team"><div class="team-dot" style="background:#F97316;"></div><span>Backend Core</span><span class="team-q">340K queries</span></div>
-                    <div class="team"><div class="team-dot" style="background:#FB923C;"></div><span>Data Platform</span><span class="team-q">280K queries</span></div>
-                    <div class="team"><div class="team-dot" style="background:#FDBA74;"></div><span>Payments</span><span class="team-q">210K queries</span></div>
-                    <div class="team"><div class="team-dot" style="background:#FED7AA;"></div><span>Analytics</span><span class="team-q">190K queries</span></div>
-                    <div class="team"><div class="team-dot" style="background:#F97316;"></div><span>Search</span><span class="team-q">180K queries</span></div>
-                    <div class="team"><div class="team-dot" style="background:#FB923C;"></div><span>Inventory</span><span class="team-q">160K queries</span></div>
-                </div>
-            </div>
-        </div>
-
-        <!-- Right: Activity Feed -->
-        <div class="sidebar">
-            <div class="sidebar-section">
-                <h3>Live Feed</h3>
-                <div class="feed">
-                    <div class="feed-item"><span class="feed-dot green"></span><span>Optimized orders query — MiMo 5.25x</span><span class="feed-t">2s</span></div>
-                    <div class="feed-item"><span class="feed-dot green"></span><span>Optimized products query — Claude 3.8x</span><span class="feed-t">5s</span></div>
-                    <div class="feed-item"><span class="feed-dot green"></span><span>Batch job completed — 847 queries</span><span class="feed-t">12s</span></div>
-                    <div class="feed-item"><span class="feed-dot orange"></span><span>High latency detected — GPT backend</span><span class="feed-t">18s</span></div>
-                    <div class="feed-item"><span class="feed-dot green"></span><span>Index suggestion applied — users table</span><span class="feed-t">24s</span></div>
-                    <div class="feed-item"><span class="feed-dot green"></span><span>New team joined — Search (8 engineers)</span><span class="feed-t">1m</span></div>
-                </div>
-            </div>
-            <div class="sidebar-section">
-                <h3>Backend Status</h3>
-                <div class="status-list">
-                    <div class="status-row"><span class="status-dot green"></span><span>MiMo</span><span class="status-latency">120ms</span></div>
-                    <div class="status-row"><span class="status-dot green"></span><span>Claude</span><span class="status-latency">180ms</span></div>
-                    <div class="status-row"><span class="status-dot green"></span><span>GPT</span><span class="status-latency">210ms</span></div>
-                    <div class="status-row"><span class="status-dot green"></span><span>Gemini</span><span class="status-latency">150ms</span></div>
-                </div>
+            <!-- Bottom Command Line -->
+            <div class="cmdline">
+                <span class="prompt-symbol">❯</span>
+                <span class="cmd-text" id="typing"></span>
+                <span class="cursor">█</span>
             </div>
         </div>
     </div>
