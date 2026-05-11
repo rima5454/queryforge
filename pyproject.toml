@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.backends._legacy:_Backend"
+
+[project]
+name = "queryforge"
+version = "1.0.0"
+description = "AI-powered SQL query optimizer with multi-LLM backend support"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+authors = [{name = "rima5454"}]
+keywords = ["ai", "sql", "query-optimizer", "llm", "multi-api"]
+
+[project.urls]
+Homepage = "https://github.com/rima5454/queryforge"
+Repository = "https://github.com/rima5454/queryforge"
